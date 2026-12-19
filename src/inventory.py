@@ -40,7 +40,7 @@ class Inventory:
 
     def add(self, item: Item, quantity: int = 1) -> None:
         """Добавить позицию или увеличить количество существующей."""
-        if quantity <= 0:
+        if quantity <= 1:
             raise ValueError("quantity must be positive")
         if item.name in self._items:
             self._items[item.name].quantity += quantity
