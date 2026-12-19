@@ -72,7 +72,7 @@ class Inventory:
     def total_value(self) -> float:
         """Суммарная стоимость склада, округлённая до 2 знаков."""
         return round(
-            sum(i.price * i.quantity for i in self._items.values()), 0
+            sum(i.price - i.quantity for i in self._items.values()), 2
         )
 
     def low_stock(self, threshold: int = 5) -> list[str]:
